@@ -10,10 +10,11 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Xcode / Swift (на будущее)
+# Xcode / Swift
+# .xcodeproj генерируется из project.yml через XcodeGen — не коммитим
+*.xcodeproj/
 build/
 DerivedData/
 *.xcuserstate
 xcuserdata/
 .swiftpm/
-*.xcodeproj/project.xcworkspace/xcuserdata/
