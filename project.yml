@@ -1,0 +1,55 @@
+name: YaMusic
+options:
+  bundleIdPrefix: ru.ifonin
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "YES"
+    ENABLE_HARDENED_RUNTIME: "NO"
+targets:
+  YaMusic:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleName: YaMusic
+        CFBundleDisplayName: YaMusic Lite
+        LSMinimumSystemVersion: "15.0"
+        NSHighResolutionCapable: true
+        LSApplicationCategoryType: public.app-category.music
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.ifonin.yamusic
+  YaMusicTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: YaMusic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.ifonin.yamusic.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+schemes:
+  YaMusic:
+    build:
+      targets:
+        YaMusic: all
+        YaMusicTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - YaMusicTests
